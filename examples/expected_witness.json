@@ -1,0 +1,89 @@
+{
+  "events": [
+    {
+      "action": "accept:0",
+      "expected_end": 1,
+      "needs_replay": false,
+      "outcome": "appended"
+    },
+    {
+      "action": "accept:2",
+      "expected_end": 1,
+      "needs_replay": true,
+      "outcome": "gap"
+    },
+    {
+      "action": "replay:0-2",
+      "expected_end": 5,
+      "needs_replay": false,
+      "outcome": "replaced"
+    },
+    {
+      "action": "accept-stale:1",
+      "expected_end": 5,
+      "needs_replay": false,
+      "outcome": "discarded"
+    },
+    {
+      "action": "accept:3",
+      "expected_end": 10,
+      "needs_replay": false,
+      "outcome": "appended"
+    },
+    {
+      "action": "accept:4",
+      "expected_end": 11,
+      "needs_replay": false,
+      "outcome": "appended"
+    }
+  ],
+  "expected_dispositions": [
+    "appended",
+    "gap",
+    "replaced",
+    "discarded",
+    "appended",
+    "appended"
+  ],
+  "frames": [
+    {
+      "data": "A",
+      "end_offset": 1,
+      "start_offset": 0
+    },
+    {
+      "data": "🙂",
+      "end_offset": 3,
+      "start_offset": 1
+    },
+    {
+      "data": "é",
+      "end_offset": 5,
+      "start_offset": 3
+    },
+    {
+      "data": "\u001b[31m",
+      "end_offset": 10,
+      "start_offset": 5
+    },
+    {
+      "data": "Z",
+      "end_offset": 11,
+      "start_offset": 10
+    }
+  ],
+  "result": {
+    "expected_end": 11,
+    "replay_count": 1,
+    "transcript": "A🙂é\u001b[31mZ"
+  },
+  "schema_version": 1,
+  "sequence": {
+    "offset_semantics": "cumulative_end",
+    "unit": "utf16_code_units"
+  },
+  "snapshot": {
+    "high_water_semantics": "terminal_cumulative_end",
+    "semantics": "authoritative_replace"
+  }
+}

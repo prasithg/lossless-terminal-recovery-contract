@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/prasithg/lossless-terminal-recovery-contract/blob/main/examples/witness.schema.json",
+  "title": "Lossless Terminal Recovery Witness",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "sequence",
+    "snapshot",
+    "expected_dispositions",
+    "frames",
+    "events",
+    "result"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "sequence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["unit", "offset_semantics"],
+      "properties": {
+        "unit": { "const": "utf16_code_units" },
+        "offset_semantics": { "const": "cumulative_end" }
+      }
+    },
+    "snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["semantics", "high_water_semantics"],
+      "properties": {
+        "semantics": { "const": "authoritative_replace" },
+        "high_water_semantics": { "const": "terminal_cumulative_end" }
+      }
+    },
+    "expected_dispositions": {
+      "type": "array",
+      "items": { "enum": ["appended", "gap", "replaced", "discarded"] }
+    },
+    "frames": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["data", "start_offset", "end_offset"],
+        "properties": {
+          "data": { "type": "string" },
+          "start_offset": { "type": "integer", "minimum": 0 },
+          "end_offset": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["action", "outcome", "expected_end", "needs_replay"],
+        "properties": {
+          "action": { "type": "string" },
+          "outcome": { "enum": ["appended", "gap", "replaced", "discarded"] },
+          "expected_end": { "type": "integer", "minimum": 0 },
+          "needs_replay": { "type": "boolean" }
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["transcript", "expected_end", "replay_count"],
+      "properties": {
+        "transcript": { "type": "string" },
+        "expected_end": { "type": "integer", "minimum": 0 },
+        "replay_count": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}
